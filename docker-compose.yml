@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:17
+    container_name: dossier-db
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_DATABASE_NAME}
+    ports:
+      - ${DB_HOST}:"5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dossier"]
+      interval: 5s
+      retries: 5
+
+volumes:
+  pgdata:
