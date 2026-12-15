@@ -11,3 +11,6 @@ wheels/
 
 # Configuration files
 .env
+
+# Uploaded documents
+storage/

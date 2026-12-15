@@ -10,6 +10,7 @@ class Settings(BaseSettings):
     db_database_name: str
     db_host: str = "localhost"
     db_port: int = 5432
+    storage_path: str
 
     @property
     def database_url(self) -> URL:
