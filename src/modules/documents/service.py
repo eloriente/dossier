@@ -13,6 +13,9 @@ from src.modules.documents.schemas import DocumentCreate
 def list_documents(db: Session) -> list[Document]:
   return list(db.scalars(select(Document).order_by(Document.id)))
 
+def get_document(db: Session, document_id: int) -> Document | None:
+  return db.get(Document, document_id)
+
 def create_document(db: Session, data: DocumentCreate, file: UploadFile) -> Document:
   storage_dir = Path(settings.storage_path)
   storage_dir.mkdir(parents=True, exist_ok=True)

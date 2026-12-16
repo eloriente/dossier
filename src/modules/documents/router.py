@@ -1,3 +1,4 @@
+from pathlib import Path
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
@@ -14,6 +15,14 @@ MAX_SIZE_BYTES = 20 * 1024 * 1024
 @router.get("", response_model=ApiResponse[list[DocumentRead]])
 def list_documents(db: Session = Depends(get_db)):
   return ApiResponse(data=service.list_documents(db))
+
+@router.get("/{document_id}", response_model=ApiResponse[DocumentRead])
+def get_document(
+  document_id: Annotated[int, Path(title="The ID of the item to get")],
+  db: Session = Depends(get_db),
+):
+  return ApiResponse(data=service.get_document(db, document_id))
+  
 
 @router.post("", response_model=ApiResponse[DocumentRead], status_code=201)
 def create_document(
